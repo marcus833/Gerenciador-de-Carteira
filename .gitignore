@@ -11,3 +11,19 @@ pom.xml.asc
 /.prepl-port
 .hgignore
 .hg/
+
+# Local config and secrets
+config.edn
+.env
+
+# Persisted data
+/data/
+
+# Editor/project files
+/.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db

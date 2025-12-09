@@ -13,11 +13,19 @@
 
 
 (defn dados-de-ações [{{:keys [ticker]} :params}]
-  (let [price (service/busca-preco-acao ticker)
-        data {:ticker ticker, :last-price price, :name (str "Ação " ticker)}]
+  (let [price-resp (service/busca-preco-acao ticker)
+        price (when price-resp (:price price-resp))
+        fetched-at (when price-resp (:fetched_at price-resp))
+        data {:ticker ticker, :last-price price, :fetched_at fetched-at, :name (str "Ação " ticker)}]
     {:status 200
      :headers {"Content-Type" "application/json"}
      :body (json/generate-string data)}))
+
+(defn get-lucro-por-ticker [{{:keys [ticker]} :params}]
+  (let [res (service/calcula-lucro-por-ticker ticker)]
+    {:status 200
+     :headers {"Content-Type" "application/json"}
+     :body (json/generate-string res)}))
 
 (defn transação-de-compra [req]
   (let [{:keys [ticker quantity]} (parse-json-body req)
